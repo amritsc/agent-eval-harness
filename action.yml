@@ -1,0 +1,45 @@
+name: Agent eval gate
+description: Score agent traces (trajectory, tool calls, groundedness, citations) and fail on regression against a baseline.
+branding:
+  icon: check-circle
+  color: blue
+inputs:
+  traces:
+    description: Path to the JSONL trace file produced by your agent run
+    required: true
+  baseline:
+    description: Path to the committed baseline results JSON
+    required: true
+  tolerance:
+    description: Allowed drop in any metric's mean before the check fails
+    default: "0.02"
+  metrics:
+    description: Comma-separated subset of metrics (default all)
+    default: ""
+  extra-args:
+    description: Extra arguments for `agenteval check`, e.g. --metric-tolerance=groundedness=0.05
+    default: ""
+outputs:
+  report:
+    description: Path to the markdown report
+    value: ${{ steps.check.outputs.report }}
+runs:
+  using: composite
+  steps:
+    - uses: astral-sh/setup-uv@v10
+    - id: check
+      shell: bash
+      env:
+        TRACES: ${{ inputs.traces }}
+        BASELINE: ${{ inputs.baseline }}
+        TOLERANCE: ${{ inputs.tolerance }}
+        METRICS: ${{ inputs.metrics }}
+        EXTRA: ${{ inputs.extra-args }}
+      run: |
+        report="$RUNNER_TEMP/agenteval-report.md"
+        echo "report=$report" >> "$GITHUB_OUTPUT"
+        args=(check --traces "$TRACES" --baseline "$BASELINE" --tolerance "$TOLERANCE" --report "$report")
+        if [ -n "$METRICS" ]; then args+=(--metrics "$METRICS"); fi
+        # shellcheck disable=SC2206
+        if [ -n "$EXTRA" ]; then args+=($EXTRA); fi
+        uvx --from "${{ github.action_path }}" agenteval "${args[@]}"

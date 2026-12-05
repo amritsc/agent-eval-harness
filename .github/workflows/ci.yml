@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pytest -q
+      - name: Corpus is reproducible
+        run: |
+          uv run python scripts/make_traces.py
+          git diff --exit-code data/
+
+  # Dogfood the composite action: the baseline corpus must pass the gate...
+  eval-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./
+        with:
+          traces: data/traces.jsonl
+          baseline: baseline.json
+
+  # ...and the deliberately regressed corpus must fail it. If this job ever passes, the gate is broken.
+  eval-gate-catches-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - id: gate
+        uses: ./
+        continue-on-error: true
+        with:
+          traces: data/traces-regressed.jsonl
+          baseline: baseline.json
+      - name: Gate must have failed
+        if: steps.gate.outcome != 'failure'
+        run: |
+          echo "::error::the regressed corpus passed the eval gate"
+          exit 1
