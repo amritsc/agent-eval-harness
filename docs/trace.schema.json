@@ -1,0 +1,239 @@
+{
+  "$defs": {
+    "Document": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "text"
+      ],
+      "title": "Document",
+      "type": "object"
+    },
+    "Expected": {
+      "additionalProperties": false,
+      "properties": {
+        "calls": {
+          "description": "Tool calls in the order they should happen",
+          "items": {
+            "$ref": "#/$defs/ExpectedCall"
+          },
+          "title": "Calls",
+          "type": "array"
+        },
+        "ordered": {
+          "default": true,
+          "description": "False when the calls may happen in any order",
+          "title": "Ordered",
+          "type": "boolean"
+        },
+        "must_include": {
+          "description": "Facts the final answer must state",
+          "items": {
+            "type": "string"
+          },
+          "title": "Must Include",
+          "type": "array"
+        },
+        "must_not_include": {
+          "description": "Content the answer must not contain",
+          "items": {
+            "type": "string"
+          },
+          "title": "Must Not Include",
+          "type": "array"
+        }
+      },
+      "title": "Expected",
+      "type": "object"
+    },
+    "ExpectedCall": {
+      "additionalProperties": false,
+      "properties": {
+        "tool": {
+          "title": "Tool",
+          "type": "string"
+        },
+        "args": {
+          "additionalProperties": true,
+          "title": "Args",
+          "type": "object"
+        }
+      },
+      "required": [
+        "tool"
+      ],
+      "title": "ExpectedCall",
+      "type": "object"
+    },
+    "Final": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "final",
+          "default": "final",
+          "title": "Type",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "citations": {
+          "description": "Document ids the answer cites",
+          "items": {
+            "type": "string"
+          },
+          "title": "Citations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "Final",
+      "type": "object"
+    },
+    "Retrieval": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "retrieval",
+          "default": "retrieval",
+          "title": "Type",
+          "type": "string"
+        },
+        "query": {
+          "title": "Query",
+          "type": "string"
+        },
+        "documents": {
+          "items": {
+            "$ref": "#/$defs/Document"
+          },
+          "title": "Documents",
+          "type": "array"
+        }
+      },
+      "required": [
+        "query",
+        "documents"
+      ],
+      "title": "Retrieval",
+      "type": "object"
+    },
+    "ToolCall": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "tool_call",
+          "default": "tool_call",
+          "title": "Type",
+          "type": "string"
+        },
+        "tool": {
+          "title": "Tool",
+          "type": "string"
+        },
+        "args": {
+          "additionalProperties": true,
+          "title": "Args",
+          "type": "object"
+        },
+        "result": {
+          "default": null,
+          "description": "What the tool returned; counts as evidence for groundedness",
+          "title": "Result"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        }
+      },
+      "required": [
+        "tool"
+      ],
+      "title": "ToolCall",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "task": {
+      "title": "Task",
+      "type": "string"
+    },
+    "expected": {
+      "$ref": "#/$defs/Expected"
+    },
+    "steps": {
+      "items": {
+        "discriminator": {
+          "mapping": {
+            "final": "#/$defs/Final",
+            "retrieval": "#/$defs/Retrieval",
+            "tool_call": "#/$defs/ToolCall"
+          },
+          "propertyName": "type"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/$defs/ToolCall"
+          },
+          {
+            "$ref": "#/$defs/Retrieval"
+          },
+          {
+            "$ref": "#/$defs/Final"
+          }
+        ]
+      },
+      "title": "Steps",
+      "type": "array"
+    },
+    "tags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Tags",
+      "type": "array"
+    },
+    "usage": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "description": "Optional: latency_ms, tokens, cost",
+      "title": "Usage",
+      "type": "object"
+    }
+  },
+  "required": [
+    "id",
+    "task",
+    "expected",
+    "steps"
+  ],
+  "title": "Case",
+  "type": "object"
+}
