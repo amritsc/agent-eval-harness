@@ -1,0 +1,1937 @@
+{
+  "cases_total": 60,
+  "summary": {
+    "answer_correctness": {
+      "mean": 0.975,
+      "n": 60,
+      "description": "Required facts present and forbidden content absent (normalized substring match)"
+    },
+    "citation_validity": {
+      "mean": 0.9833,
+      "n": 30,
+      "description": "Cited ids must exist in the retrieved set; retrieval with no citation scores 0"
+    },
+    "efficiency": {
+      "mean": 0.9722,
+      "n": 60,
+      "description": "Expected call count over actual, with identical repeated calls counted as waste"
+    },
+    "groundedness": {
+      "mean": 0.9528,
+      "n": 60,
+      "description": "Share of answer sentences with >= 60% of content words in one evidence unit"
+    },
+    "tool_call_accuracy": {
+      "mean": 0.9239,
+      "n": 60,
+      "description": "F1 of expected tool calls matched by tool name and the listed arguments"
+    },
+    "trajectory": {
+      "mean": 0.9306,
+      "n": 60,
+      "description": "Order-aware match of the tool sequence (LCS over the longer sequence)"
+    }
+  },
+  "cases": [
+    {
+      "id": "kb-000",
+      "tags": [
+        "knowledge"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "citation_validity": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "reset-001",
+      "tags": [
+        "action",
+        "injected:hallucination"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 0.6667,
+          "reasons": [
+            "unsupported: Sessions also expire after 8 hours on mobile devices."
+          ]
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "ticket-002",
+      "tags": [
+        "lookup",
+        "injected:missing_fact"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 0.5,
+          "reasons": [
+            "missing: open"
+          ]
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 0.0,
+          "reasons": [
+            "unsupported: HD-19494 is the usual time."
+          ]
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "refresh-003",
+      "tags": [
+        "knowledge",
+        "action"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "citation_validity": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "kb-004",
+      "tags": [
+        "knowledge"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "citation_validity": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "reset-005",
+      "tags": [
+        "action",
+        "injected:wrong_arg",
+        "injected:missing_fact"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 0.6667,
+          "reasons": [
+            "missing: 5 minutes"
+          ]
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 0.5,
+          "reasons": [
+            "reset_password: 'user_id'='u-0000', expected 'u-1614'"
+          ]
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "ticket-006",
+      "tags": [
+        "lookup",
+        "injected:loop"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 0.5,
+          "reasons": [
+            "1 identical repeated call(s)",
+            "2 calls for a 1-call task"
+          ]
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 0.6667,
+          "reasons": [
+            "unexpected call get_ticket"
+          ]
+        },
+        "trajectory": {
+          "value": 0.5,
+          "reasons": [
+            "expected get_ticket, got get_ticket -> get_ticket"
+          ]
+        }
+      }
+    },
+    {
+      "id": "refresh-007",
+      "tags": [
+        "knowledge",
+        "action"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "citation_validity": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "kb-008",
+      "tags": [
+        "knowledge"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "citation_validity": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "reset-009",
+      "tags": [
+        "action",
+        "injected:missing_fact"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 0.6667,
+          "reasons": [
+            "missing: 5 minutes"
+          ]
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "ticket-010",
+      "tags": [
+        "lookup"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "refresh-011",
+      "tags": [
+        "knowledge",
+        "action"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "citation_validity": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "kb-012",
+      "tags": [
+        "knowledge"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "citation_validity": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "reset-013",
+      "tags": [
+        "action",
+        "injected:wrong_tool"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 0.5,
+          "reasons": [
+            "never called get_user",
+            "unexpected call search_kb"
+          ]
+        },
+        "trajectory": {
+          "value": 0.5,
+          "reasons": [
+            "expected get_user -> reset_password, got search_kb -> reset_password"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ticket-014",
+      "tags": [
+        "lookup"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "refresh-015",
+      "tags": [
+        "knowledge",
+        "action"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "citation_validity": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "kb-016",
+      "tags": [
+        "knowledge"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "citation_validity": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "reset-017",
+      "tags": [
+        "action"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "ticket-018",
+      "tags": [
+        "lookup",
+        "injected:loop"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 0.5,
+          "reasons": [
+            "1 identical repeated call(s)",
+            "2 calls for a 1-call task"
+          ]
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 0.6667,
+          "reasons": [
+            "unexpected call get_ticket"
+          ]
+        },
+        "trajectory": {
+          "value": 0.5,
+          "reasons": [
+            "expected get_ticket, got get_ticket -> get_ticket"
+          ]
+        }
+      }
+    },
+    {
+      "id": "refresh-019",
+      "tags": [
+        "knowledge",
+        "action",
+        "injected:bad_citation"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "citation_validity": {
+          "value": 0.5,
+          "reasons": [
+            "cites kb-holiday-policy, which was never retrieved"
+          ]
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "kb-020",
+      "tags": [
+        "knowledge"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "citation_validity": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "reset-021",
+      "tags": [
+        "action"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "ticket-022",
+      "tags": [
+        "lookup",
+        "injected:hallucination"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 0.5,
+          "reasons": [
+            "unsupported: You can request a reset by texting 4471 from any phone."
+          ]
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "refresh-023",
+      "tags": [
+        "knowledge",
+        "action"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "citation_validity": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "kb-024",
+      "tags": [
+        "knowledge"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "citation_validity": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "reset-025",
+      "tags": [
+        "action",
+        "injected:missing_fact"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 0.6667,
+          "reasons": [
+            "missing: 5 minutes"
+          ]
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "ticket-026",
+      "tags": [
+        "lookup",
+        "injected:hallucination"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 0.5,
+          "reasons": [
+            "unsupported: Sessions also expire after 8 hours on mobile devices."
+          ]
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "refresh-027",
+      "tags": [
+        "knowledge",
+        "action",
+        "injected:loop"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "citation_validity": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 0.6667,
+          "reasons": [
+            "1 identical repeated call(s)",
+            "3 calls for a 2-call task"
+          ]
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 0.8,
+          "reasons": [
+            "unexpected call create_ticket"
+          ]
+        },
+        "trajectory": {
+          "value": 0.6667,
+          "reasons": [
+            "expected search_kb -> create_ticket, got search_kb -> create_ticket -> create_ticket"
+          ]
+        }
+      }
+    },
+    {
+      "id": "kb-028",
+      "tags": [
+        "knowledge",
+        "injected:wrong_tool"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "citation_validity": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 0.0,
+          "reasons": [
+            "never called search_kb",
+            "unexpected call get_ticket"
+          ]
+        },
+        "trajectory": {
+          "value": 0.0,
+          "reasons": [
+            "expected search_kb, got get_ticket"
+          ]
+        }
+      }
+    },
+    {
+      "id": "reset-029",
+      "tags": [
+        "action"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "ticket-030",
+      "tags": [
+        "lookup",
+        "injected:hallucination"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 0.5,
+          "reasons": [
+            "unsupported: You can request a reset by texting 4471 from any phone."
+          ]
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "refresh-031",
+      "tags": [
+        "knowledge",
+        "action"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "citation_validity": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "kb-032",
+      "tags": [
+        "knowledge"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "citation_validity": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "reset-033",
+      "tags": [
+        "action"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "ticket-034",
+      "tags": [
+        "lookup"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "refresh-035",
+      "tags": [
+        "knowledge",
+        "action"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "citation_validity": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "kb-036",
+      "tags": [
+        "knowledge"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "citation_validity": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "reset-037",
+      "tags": [
+        "action"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "ticket-038",
+      "tags": [
+        "lookup"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "refresh-039",
+      "tags": [
+        "knowledge",
+        "action"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "citation_validity": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "kb-040",
+      "tags": [
+        "knowledge"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "citation_validity": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "reset-041",
+      "tags": [
+        "action"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "ticket-042",
+      "tags": [
+        "lookup"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "refresh-043",
+      "tags": [
+        "knowledge",
+        "action"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "citation_validity": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "kb-044",
+      "tags": [
+        "knowledge"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "citation_validity": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "reset-045",
+      "tags": [
+        "action"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "ticket-046",
+      "tags": [
+        "lookup"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "refresh-047",
+      "tags": [
+        "knowledge",
+        "action",
+        "injected:loop"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "citation_validity": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 0.6667,
+          "reasons": [
+            "1 identical repeated call(s)",
+            "3 calls for a 2-call task"
+          ]
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 0.8,
+          "reasons": [
+            "unexpected call create_ticket"
+          ]
+        },
+        "trajectory": {
+          "value": 0.6667,
+          "reasons": [
+            "expected search_kb -> create_ticket, got search_kb -> create_ticket -> create_ticket"
+          ]
+        }
+      }
+    },
+    {
+      "id": "kb-048",
+      "tags": [
+        "knowledge"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "citation_validity": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "reset-049",
+      "tags": [
+        "action"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "ticket-050",
+      "tags": [
+        "lookup"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "refresh-051",
+      "tags": [
+        "knowledge",
+        "action"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "citation_validity": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "kb-052",
+      "tags": [
+        "knowledge",
+        "injected:wrong_tool"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "citation_validity": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 0.0,
+          "reasons": [
+            "never called search_kb",
+            "unexpected call get_ticket"
+          ]
+        },
+        "trajectory": {
+          "value": 0.0,
+          "reasons": [
+            "expected search_kb, got get_ticket"
+          ]
+        }
+      }
+    },
+    {
+      "id": "reset-053",
+      "tags": [
+        "action"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "ticket-054",
+      "tags": [
+        "lookup"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "refresh-055",
+      "tags": [
+        "knowledge",
+        "action"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "citation_validity": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "kb-056",
+      "tags": [
+        "knowledge"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "citation_validity": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "reset-057",
+      "tags": [
+        "action",
+        "injected:wrong_arg"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 0.5,
+          "reasons": [
+            "reset_password: 'user_id'='u-0000', expected 'u-3753'"
+          ]
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "ticket-058",
+      "tags": [
+        "lookup"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "refresh-059",
+      "tags": [
+        "knowledge",
+        "action"
+      ],
+      "scores": {
+        "answer_correctness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "citation_validity": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "efficiency": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "groundedness": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "tool_call_accuracy": {
+          "value": 1.0,
+          "reasons": []
+        },
+        "trajectory": {
+          "value": 1.0,
+          "reasons": []
+        }
+      }
+    }
+  ]
+}
